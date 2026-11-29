@@ -6,6 +6,23 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the module
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** the `go-core` requirement is v0.14.0, up from v0.12.0, which pulls v0.13.0's raise
+  break into every importer's build: `EventKind.Raise` takes a trailing `event.RaiseOptions`. The
+  SDK doesn't call `EventKind.Raise`. go-core's changelog has the migration from v0.12.0.
+- Each package's unit tests sit in its `test/` directory as an external test package
+  (`<pkg>/test/*_test.go`), `scenario`'s included; the root package's are in `test/`. No
+  exported API changes.
+- The repository's check runs as step scripts in `scripts/check/` (`go.sh`, `lints.sh`), which
+  `mise run check` runs in turn.
+- Agent tasks live in `.agent/mise-tasks/`, loaded only by the `agent` profile (`mise.agent.toml`,
+  under `MISE_ENV=agent`): one task per check step, and `test`, `vet`, and `lint`. The inline
+  `build`, `test`, `vet`, and `lint` tasks are removed; a person's other tasks are unchanged.
+- `mise run currency` and `mise run upgrade` run the shared `scripts/currency.sh`, the script
+  go-core's and go-database's run; `upgrade` now also moves the action pins, and a pin named in
+  `mise.toml`'s `HOLDS` list is reported as held and never moved.
+
 ## [v0.4.0] - 2026-11-11
 
 A repeatable string flag is defined the way the standard library defines any custom flag: the

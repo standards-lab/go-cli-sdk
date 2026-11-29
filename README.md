@@ -42,9 +42,19 @@ Tasks run through [mise](https://mise.jdx.dev):
 
 ```
 mise run check      # build, vet, format, fix, tidy, test, and lint, then lint-context and lint-references; writes nothing
-mise run currency   # report requirements, Go, tools, and actions behind their latest
-mise run upgrade    # upgrade the go directive, requirements, and tools to their latest
+mise run currency   # report tools, Go, requirements, and action pins behind their latest, a held one with its reason; writes nothing
+mise run upgrade    # move every trailing pin but a held one: tools, the go directive, requirements, and action pins
+mise run fmt        # format all Go source
+mise run tidy       # run go mod tidy
 ```
+
+`mise run check` runs the step scripts in `scripts/check/`: `go.sh`, the Go gates, then `lints.sh`.
+`mise run currency` and `mise run upgrade` run the shared `scripts/currency.sh`. Where
+`MISE_ENV=agent` is set, as `.claude/settings.json` sets it for the agent, mise also loads the agent
+profile, `mise.agent.toml`, which adds the tasks in `.agent/mise-tasks/`: `check:go` and
+`check:lints`, one per step, and `test`, `vet`, and `lint`, one gate each.
+
+Each package's tests sit in its `test/` directory as an external test package.
 
 ## License
 
