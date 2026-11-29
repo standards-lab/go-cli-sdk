@@ -16,10 +16,9 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the module
   exported API changes.
 - The repository's check runs as step scripts in `scripts/check/` (`go.sh`, `lints.sh`), which
   `mise run check` runs in turn.
-- Agent tasks live in `.agent/mise-tasks/`, loaded only by the `agent` profile
-  (`mise.agent.toml`, under `MISE_ENV=agent`): one task per check step, and `test`, `vet`, and
-  `lint`. A person's tasks are unchanged but for the inline `build`, `test`, `vet`, and `lint`,
-  which go.
+- Agent tasks live in `.agent/mise-tasks/`, loaded only by the `agent` profile (`mise.agent.toml`,
+  under `MISE_ENV=agent`): one task per check step, and `test`, `vet`, and `lint`. The inline
+  `build`, `test`, `vet`, and `lint` tasks are removed; a person's other tasks are unchanged.
 - `mise run currency` and `mise run upgrade` run the shared `scripts/currency.sh`, the script
   go-core's and go-database's run; `upgrade` now also moves the action pins, and a pin named in
   `mise.toml`'s `HOLDS` list is reported as held and never moved.

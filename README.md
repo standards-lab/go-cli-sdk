@@ -48,14 +48,13 @@ mise run fmt        # format all Go source
 mise run tidy       # run go mod tidy
 ```
 
-`mise run check` runs the step scripts in `scripts/check/`: `go.sh`, the Go gates, then
-`lints.sh`. `mise run currency` and `mise run upgrade` run the shared `scripts/currency.sh`. The
-agent profile, `mise.agent.toml`, loads only where `MISE_ENV=agent` is set, as
-`.claude/settings.json` sets it for the agent; it adds the agent's tasks in `.agent/mise-tasks/`:
-`check:go` and `check:lints`, one per step, and `test`, `vet`, and `lint`, one gate each.
+`mise run check` runs the step scripts in `scripts/check/`: `go.sh`, the Go gates, then `lints.sh`.
+`mise run currency` and `mise run upgrade` run the shared `scripts/currency.sh`. Where
+`MISE_ENV=agent` is set, as `.claude/settings.json` sets it for the agent, mise also loads the agent
+profile, `mise.agent.toml`, which adds the tasks in `.agent/mise-tasks/`: `check:go` and
+`check:lints`, one per step, and `test`, `vet`, and `lint`, one gate each.
 
-Each package's tests sit in its `test/` directory as an external test package; the root
-package's are in `test/`.
+Each package's tests sit in its `test/` directory as an external test package.
 
 ## License
 
