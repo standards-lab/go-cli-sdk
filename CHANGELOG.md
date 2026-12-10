@@ -21,7 +21,7 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the module
   under `MISE_ENV=agent`): one task per check step, and `test`, `vet`, and `lint`. The inline
   `build`, `test`, `vet`, and `lint` tasks are removed; a person's other tasks are unchanged.
 - `mise run currency` and `mise run upgrade` run the shared `scripts/currency.sh`, the script
-  sqlate's, go-core's, and go-storage's run. It reports the module's go directive, its toolchain
+  that sqlate, go-core, and go-storage run. It reports the module's go directive, its toolchain
   line, and its direct and Go tool requirements, not every indirect requirement; `upgrade` now
   also moves the action pins, and a pin named in `mise.toml`'s `HOLDS` list is reported as held
   and never moved.
