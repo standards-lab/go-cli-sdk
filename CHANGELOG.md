@@ -6,6 +6,8 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the module
 
 ## [Unreleased]
 
+## [v0.5.0] - 2026-12-10
+
 ### Changed
 
 - **Breaking:** The `go-core` requirement is v0.15.0, up from v0.12.0. Its v0.13.0 changes
@@ -180,7 +182,8 @@ commands build only the go-core graph nodes they declare, on go-core v0.8.0.
 - CI runs `mise run check` on every pull request and push to `main`; a `v*` tag publishes a
   GitHub release.
 
-[Unreleased]: https://github.com/standards-lab/go-cli-sdk/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/standards-lab/go-cli-sdk/compare/v0.5.0...HEAD
+[v0.5.0]: https://github.com/standards-lab/go-cli-sdk/compare/v0.4.0...v0.5.0
 [v0.4.0]: https://github.com/standards-lab/go-cli-sdk/compare/v0.3.0...v0.4.0
 [v0.3.0]: https://github.com/standards-lab/go-cli-sdk/compare/v0.2.0...v0.3.0
 [v0.2.0]: https://github.com/standards-lab/go-cli-sdk/compare/v0.1.0...v0.2.0
