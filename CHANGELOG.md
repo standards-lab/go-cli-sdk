@@ -6,11 +6,14 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the module
 
 ## [Unreleased]
 
+## [v0.5.0] - 2026-12-10
+
 ### Changed
 
-- **Breaking:** the `go-core` requirement is v0.14.0, up from v0.12.0, which pulls v0.13.0's raise
-  break into every importer's build: `EventKind.Raise` takes a trailing `event.RaiseOptions`. The
-  SDK doesn't call `EventKind.Raise`. go-core's changelog has the migration from v0.12.0.
+- **Breaking:** The `go-core` requirement is v0.15.0, up from v0.12.0. Its v0.13.0 changes
+  `EventKind.Raise` to take a trailing `event.RaiseOptions`, so an importer that calls it changes
+  with this upgrade; its v0.15.0 adds `event.EncodeJSON` and `event.DecodeJSON`. The SDK doesn't
+  call `EventKind.Raise`. go-core's changelog has the migration from v0.12.0.
 - Each package's unit tests sit in its `test/` directory as an external test package
   (`<pkg>/test/*_test.go`), `scenario`'s included; the root package's are in `test/`. No
   exported API changes.
@@ -20,8 +23,10 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the module
   under `MISE_ENV=agent`): one task per check step, and `test`, `vet`, and `lint`. The inline
   `build`, `test`, `vet`, and `lint` tasks are removed; a person's other tasks are unchanged.
 - `mise run currency` and `mise run upgrade` run the shared `scripts/currency.sh`, the script
-  go-core's and go-database's run; `upgrade` now also moves the action pins, and a pin named in
-  `mise.toml`'s `HOLDS` list is reported as held and never moved.
+  that sqlate, go-core, and go-storage run. It reports the module's go directive, its toolchain
+  line, and its direct and Go tool requirements, not every indirect requirement; `upgrade` now
+  also moves the action pins, and a pin named in `mise.toml`'s `HOLDS` list is reported as held
+  and never moved.
 
 ## [v0.4.0] - 2026-11-11
 
@@ -177,7 +182,8 @@ commands build only the go-core graph nodes they declare, on go-core v0.8.0.
 - CI runs `mise run check` on every pull request and push to `main`; a `v*` tag publishes a
   GitHub release.
 
-[Unreleased]: https://github.com/standards-lab/go-cli-sdk/compare/v0.4.0...HEAD
+[Unreleased]: https://github.com/standards-lab/go-cli-sdk/compare/v0.5.0...HEAD
+[v0.5.0]: https://github.com/standards-lab/go-cli-sdk/compare/v0.4.0...v0.5.0
 [v0.4.0]: https://github.com/standards-lab/go-cli-sdk/compare/v0.3.0...v0.4.0
 [v0.3.0]: https://github.com/standards-lab/go-cli-sdk/compare/v0.2.0...v0.3.0
 [v0.2.0]: https://github.com/standards-lab/go-cli-sdk/compare/v0.1.0...v0.2.0
