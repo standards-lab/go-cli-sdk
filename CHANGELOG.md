@@ -11,6 +11,8 @@ follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the module
 - **Breaking:** the `go-core` requirement is v0.14.0, up from v0.12.0, which pulls v0.13.0's raise
   break into every importer's build: `EventKind.Raise` takes a trailing `event.RaiseOptions`. The
   SDK doesn't call `EventKind.Raise`. go-core's changelog has the migration from v0.12.0.
+- The `go-core` requirement is v0.15.0, which adds `event.EncodeJSON` and `event.DecodeJSON`;
+  nothing the SDK uses changes.
 - Each package's unit tests sit in its `test/` directory as an external test package
   (`<pkg>/test/*_test.go`), `scenario`'s included; the root package's are in `test/`. No
   exported API changes.
